@@ -88,9 +88,9 @@ The identity needs a Kubernetes RBAC role on the cluster, such as
     region: swedencentral
     repository_name: common
     aws_role_arn_registry: ${{ vars.AWS_ROLE_ARN_DEPLOYMENTS }}
-    azure_client_id: ${{ vars.AZURE_CLIENT_ID_PROD }}
+    azure_client_id: ${{ vars.AZURE_CLIENT_ID_NODALS_AI_PROD }}
     azure_tenant_id: ${{ vars.AZURE_TENANT_ID }}
-    azure_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+    azure_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID_NODALS_AI_PROD }}
     cluster_name: main
     chart_name: workload
     chart_version: 3.9.0
