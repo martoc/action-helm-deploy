@@ -113,7 +113,7 @@ The identity needs a Kubernetes RBAC role on the cluster, such as
 | `aws_role_arn` | No | `""` | AWS IAM Role ARN for OIDC authentication (required for AWS registry) |
 | `chart_name` | **Yes** | - | Name of the Helm chart to deploy |
 | `chart_version` | **Yes** | - | Version of the Helm chart |
-| `chart_value_file` | **Yes** | - | Path to the Helm values file |
+| `chart_value_file` | **Yes** | - | Path to the Helm values file, or several, one per line, applied in order |
 | `environment` | No | `""` | Environment name (e.g., `dev`, `staging`, `production`) |
 | `version` | No | `""` | Application version, passed as `appVersion` to the Helm chart |
 | `chart_registry_region` | No | `eu-central-1` | ECR region holding the chart, for `azure` |

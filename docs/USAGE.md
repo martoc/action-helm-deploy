@@ -53,7 +53,7 @@ Before using this action, ensure that you have the following secrets configured 
 | `aws_role_arn` | AWS IAM Role ARN for OIDC authentication (required for AWS registry) | No | `""` |
 | `chart_name` | Name of the Helm chart to deploy | Yes | - |
 | `chart_version` | Version of the Helm chart to deploy | Yes | - |
-| `chart_value_file` | Path to the Helm values file | Yes | - |
+| `chart_value_file` | Path to the Helm values file, or several, one per line, applied in order | Yes | - |
 | `version` | Application version to set in the deployment | No | `""` |
 
 ### Environment Variables
@@ -267,3 +267,22 @@ flowchart TD
     L --> M[kubectl apply]
     M --> N[End]
 ```
+
+### Several values files
+
+`chart_value_file` takes one file or several, one per line (commas also separate them).
+They are given to Helm in the order listed, so a later file overrides an earlier one. This
+is how layered configuration is deployed: shared defaults first, then what one tenant
+overrides.
+
+```yaml
+chart_value_file: |
+  cloud/default.yaml
+  cloud/azure/nodals-ai-prod/swedencentral/main/default.yaml
+  cloud/azure/nodals-ai-prod/swedencentral/main/sanoma.yaml
+```
+
+Helm merges maps key by key, and a list replaces the whole list: a tenant that overrides one
+entry of `env` must restate all of `env`. Every file must exist, and the step fails before
+any login when one does not. The stored manifest is named after the last file. The rules
+live in `values.sh` and are tested by `make test`.

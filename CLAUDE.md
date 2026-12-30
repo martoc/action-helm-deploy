@@ -84,3 +84,22 @@ When making changes:
 - Update docs/USAGE.md for user-facing changes
 - Update docs/CODESTYLE.md for developer guidelines
 - Update docs/TROUBLESHOOTING.md for new error scenarios
+
+## Several values files
+
+`chart_value_file` takes one file or several, one per line (commas also separate them).
+They are given to Helm in the order listed, so a later file overrides an earlier one. This
+is how layered configuration is deployed: shared defaults first, then what one tenant
+overrides.
+
+```yaml
+chart_value_file: |
+  cloud/default.yaml
+  cloud/azure/nodals-ai-prod/swedencentral/main/default.yaml
+  cloud/azure/nodals-ai-prod/swedencentral/main/sanoma.yaml
+```
+
+Helm merges maps key by key, and a list replaces the whole list: a tenant that overrides one
+entry of `env` must restate all of `env`. Every file must exist, and the step fails before
+any login when one does not. The stored manifest is named after the last file. The rules
+live in `values.sh` and are tested by `make test`.
