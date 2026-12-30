@@ -24,8 +24,12 @@ lint-yaml:
 # Run all linters
 lint: lint-yaml
 
-# Alias for lint
-validate: lint
+# Tests of the values file resolver
+test:
+	./test.sh
+
+# Every check
+validate: lint test
 
 # Clean temporary files
 clean:
